@@ -66,6 +66,14 @@ jobs:
       published: ${{ steps.assemble.outputs.published }}
 
     steps:
+      - name: Lower-case the image prefix
+        # `github.repository` keeps the owner's capitalisation, and a Docker
+        # reference may not have any: pushing to ghcr.io/MrZhongzq/... fails
+        # with `repository name must be lowercase`, which reads like a
+        # registry permission problem and is not one. Harmless when the owner
+        # is already lower-case, which is why it is unconditional.
+        run: echo "IMAGE_PREFIX=${IMAGE_PREFIX,,}" >> "$GITHUB_ENV"
+
       - name: Log in to GHCR
         uses: docker/login-action@v3
         with:

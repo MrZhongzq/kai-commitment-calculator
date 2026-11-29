@@ -43,9 +43,9 @@ including the three things that stop this command on a machine that has never ru
 ### 2.1 They live here
 
 ```
-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-api
-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-admin
-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-web
+ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-api
+ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-admin
+ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-web
 ```
 
 The path is namespaced under the **repository**, not bare under the organisation.
@@ -67,7 +67,7 @@ there was no `latest` and no version tag; a `docker pull …:latest` that fails 
 list is on the repository's **Packages** page, or:
 
 ```bash
-gh api "/orgs/uoa-compsci399-s2-2026-anna/packages/container/team-16-project%2Fkaicalc-api/versions" \
+gh api "/users/MrZhongzq/packages/container/kai-commitment-calculator%2Fkaicalc-api/versions" \
   --jq '.[].metadata.container.tags[]'
 ```
 
@@ -142,13 +142,13 @@ allowed to fail without failing the run, so a tag can ship amd64 only. On Apple 
 if a pull reports no matching manifest:
 
 ```bash
-docker pull --platform linux/amd64 ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-api:alpha
+docker pull --platform linux/amd64 ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-api:alpha
 ```
 
 It runs under emulation: slower, correct. To see what a tag actually holds:
 
 ```bash
-docker buildx imagetools inspect ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-api:alpha
+docker buildx imagetools inspect ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-api:alpha
 ```
 
 ---
@@ -210,7 +210,7 @@ Check a login is really working:
 ```bash
 docker logout ghcr.io
 gh auth token | docker login ghcr.io -u YOUR_GITHUB_USERNAME --password-stdin
-docker pull ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-web:alpha
+docker pull ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-web:alpha
 ```
 
 ---

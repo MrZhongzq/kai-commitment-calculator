@@ -395,6 +395,10 @@ jobs:
           WANT: ${{ needs.prepare.outputs.version }}
         run: |
           set -euo pipefail
+          # The owner's capitalisation is not legal in a Docker reference,
+          # and this prefix is printed on the release page as a `docker pull`.
+          IMAGE_PREFIX="${IMAGE_PREFIX,,}"
+          export IMAGE_PREFIX
           python3 - <<'PY'
           import os
           import sys

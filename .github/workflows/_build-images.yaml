@@ -62,7 +62,7 @@ permissions:
   packages: write
 
 env:
-  # ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-{api,admin,web}
+  # ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-{api,admin,web}
   #
   # Namespaced under the repository rather than bare under the organisation:
   # GITHUB_TOKEN is always permitted to create and write a package in its own
@@ -99,6 +99,14 @@ jobs:
             runner: ubuntu-24.04-arm
 
     steps:
+      - name: Lower-case the image prefix
+        # `github.repository` keeps the owner's capitalisation, and a Docker
+        # reference may not have any: pushing to ghcr.io/MrZhongzq/... fails
+        # with `repository name must be lowercase`, which reads like a
+        # registry permission problem and is not one. Harmless when the owner
+        # is already lower-case, which is why it is unconditional.
+        run: echo "IMAGE_PREFIX=${IMAGE_PREFIX,,}" >> "$GITHUB_ENV"
+
       - uses: actions/checkout@v5
         with:
           ref: ${{ inputs.ref }}

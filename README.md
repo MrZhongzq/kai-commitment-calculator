@@ -15,8 +15,8 @@ edit through an admin panel.
 | | |
 | --- | --- |
 | **Live site** | **<https://kai.99991314.xyz/>** — see [Where it is deployed](#where-it-is-deployed) |
-| **Project board** | **[502 team planning](https://github.com/orgs/uoa-compsci399-s2-2026-anna/projects/3)** — GitHub Projects; visible to members of the course organisation |
-| **Final report** | *linked here once it is submitted* |
+| **Project board** | **[502 team planning](https://github.com/users/MrZhongzq/projects/3)** — GitHub Projects, public: 133 issues and 141 pull requests. Rebuilt under this account when the repository moved out of the course organisation, whose board only its own members could see |
+| **Final report** | Submitted through Canvas; not published publicly. It covers the brief and the client relationship, the design decisions, the implementation and the evaluation — what a developer needs is this README and `docs/` |
 | **Client** | Juliet Gerrard, with the Kai Commitment (New Zealand Food Waste Champions 12.3 Trust) |
 | **Course** | University of Auckland COMPSCI 399 Capstone, Project 18 |
 | **Team** | Team 16 — 502 Bad Gateway, five members |
@@ -842,7 +842,7 @@ step even mid-experiment.
   reports a version nobody asked for. The build's own "does this image say what we
   asked for" check then fails on a correctly built image. A segment with a letter in it
   is left alone; `g` for git is `setuptools_scm`'s convention for the same reason.
-- Images are `ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-{api,admin,web}`.
+- Images are `ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-{api,admin,web}`.
   Deployers should pin the version tag rather than `latest`.
 
 **Running them: `docker/compose.deploy.yaml`.** Same five services, same health checks,
@@ -1019,8 +1019,8 @@ so *when did the warning come off, and who took it off* has an answer.
 
 **<https://kai.99991314.xyz/>** — the team's own demonstration deployment, and the one the
 client has been reviewing all semester. It runs the images this repository builds, behind
-nginx on a small AWS instance with Cloudflare in front, and `docs/deployment.md` is the
-procedure that puts a release on it, traps included.
+nginx with Cloudflare in front, and `docs/deployment.md` is the procedure that puts a
+release on it, traps included.
 
 **It is a demonstration, not a handover artefact.** The contracted deliverable is source
 code and documentation; DNS, certificates, hosting and post-semester operation are out of
@@ -1241,61 +1241,21 @@ project.
 
 ## Future plan
 
-The hard blocker is gone: the client reviewed and accepted the factor configuration on
-**15 October 2026**, closing **O-1**, which had constrained this project from its first
-week to its last. `docs/architecture.md` §10 is the live list of what is still open and
-carries the reasoning for each item. What a next release would take first:
+Two things come next, and both are conversations with the client rather than code.
 
-**Data that is sourced but not measured.** Two numbers on the site are honest placeholders
-that say so in their own `source_note`, and neither can be fixed by writing code:
+**Integrating the calculator into the client's own site.** It runs on its own origin
+today, and the client would rather it opened from theirs. The shape agreed in October is
+deliberately shallow: the calculator keeps running where it runs, and only its front door
+moves onto the Kai Commitment site, handing over at *Start*.
 
-- **O-6** — the **0.29 kg/L** that turns a bin into a mass. It is the Food Loss & Waste
-  Protocol's figure, appearing there twice independently for the two halves of this
-  calculator's audience, and it stands in for a New Zealand measurement nobody has taken.
-  MfE's own *Solid Waste Analysis Protocol* publishes none and declines to, on the
-  grounds that converting volume to weight by a standard density "creates an opportunity
-  for error" — a caution about this exact conversion. Its exposure has grown: a container
-  can now be the unit every figure on the improvement panel is read in, so one unsourced
-  density sits behind a whole screen rather than one row.
-- **O-3** — the **shower** equivalence: ten minutes at nine litres a minute, both halves
-  assumptions. Equivalences are what a reader actually remembers, so they deserve New
-  Zealand sources more than most figures here, not fewer.
+**Introducing it to the people it was built for.** The Kai Commitment's signatories are
+that audience, and taking the tool to them — what it answers, what it does not, and
+which of its numbers are still placeholders — is what decides whether it gets used or
+merely exists.
 
-**Localisation past language (O-4).** Twenty languages ship, but every date on the site is
-pinned `en-NZ` — in `stats.js`, `home.js` and `period.js` alike, with the reason in a
-comment beside each one. `Intl` would localise them for free; taking that would settle O-4
-on one screen while the rest of the site did not. Units, number formats and date formats
-are one decision and it is still open.
-
-**The taxonomy question (O-5).** The seed carries nine food categories and §2.1's prose
-says eight. One of the two is wrong and only the client can say which. It is also what
-keeps `eggs` filed under `staples` rather than given a category of its own.
-
-**Navigation out of the calculator (O-10).** The three content pages carry a four-link
-public navigation; the calculator does not. Measured at contract v1.29, the language
-chooser (364px), the brand lockup (330px) and that navigation (355px) do not share the
-calculator's 938px header row, and the footer had 32px of slack against a 44px touch
-target. It was recorded rather than closed by shrinking a target below the floor.
-
-**Three defects already named and measured, and not yet taken.** Each is in a pull-request
-body rather than in somebody's head:
-
-- `main.js:139` binds the brand button to `resetCalculator()` **with no confirmation**,
-  while its own `aria-label` reads *"Clear calculator data and return to the
-  introduction"*. One click destroys every answer a visitor has given.
-- In the **single-leaf** expanded-chart dialog there is no `<h3>`, so the space reserved
-  for the close button on the heading is reserved on nothing: at a 390px viewport a 92vw
-  dialog gives a 270px donut starting at x=44 while the button ends at 56, and the chart
-  itself runs under it.
-- `.step-card__chevron` transitions `transform` while being absent from the
-  `prefers-reduced-motion: reduce` block, which carries `.chevron` only.
-
-**Packaging.** `pip install kaicalc` gives the code, the `kaicalc-admin` command and the
-migration tree, but **nothing in the package creates a factor set** — only
-`docker/seed_mock_factors.py` does, as step 3 of the `migrate` service — and with no
-published set `GET /taxonomy` and `POST /calculate` both fail, so the calculator cannot
-even draw its dropdowns. Moving that into `kaicalc-admin seed-mock-factors` is what would
-make the wheel self-sufficient.
+Everything else still open is recorded with its reasoning in `docs/architecture.md`
+§10: the two figures that are sourced but not yet measured, the localisation decision
+that goes past language, and a taxonomy question only the client can settle.
 
 **Not planned, deliberately: a front-end framework and a build step.** The team had no
 framework experience, the stack closes cleanly on Python, and `web/` being exactly what
