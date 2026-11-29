@@ -58,7 +58,7 @@ README = REPO / "README.md"
 #: which a test cannot expand, so the literal is asserted to appear in both the
 #: workflow and the README as well as here - three places that have to agree,
 #: and any of them changing alone fails.
-IMAGE_PREFIX = "ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project"
+IMAGE_PREFIX = "ghcr.io/mrzhongzq/kai-commitment-calculator"
 
 #: service name -> the image stem CI publishes for it. `migrate` runs the admin
 #: image because the commands it runs are the admin CLI's.

@@ -15,7 +15,7 @@ edit through an admin panel.
 | | |
 | --- | --- |
 | **Live site** | **<https://kai.99991314.xyz/>** — see [Where it is deployed](#where-it-is-deployed) |
-| **Project management** | GitHub Projects, inside the course organisation. The board is visible only to that organisation's members and we cannot change that, so the link is given in our Canvas submission rather than here |
+| **Project board** | **[502 team planning](https://github.com/users/MrZhongzq/projects/3)** — GitHub Projects, public: 133 issues and 141 pull requests. Rebuilt under this account when the repository moved out of the course organisation, whose board only its own members could see |
 | **Final report** | Submitted through Canvas; not published publicly. It covers the brief and the client relationship, the design decisions, the implementation and the evaluation — what a developer needs is this README and `docs/` |
 | **Client** | Juliet Gerrard, with the Kai Commitment (New Zealand Food Waste Champions 12.3 Trust) |
 | **Course** | University of Auckland COMPSCI 399 Capstone, Project 18 |
@@ -842,7 +842,7 @@ step even mid-experiment.
   reports a version nobody asked for. The build's own "does this image say what we
   asked for" check then fails on a correctly built image. A segment with a letter in it
   is left alone; `g` for git is `setuptools_scm`'s convention for the same reason.
-- Images are `ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project/kaicalc-{api,admin,web}`.
+- Images are `ghcr.io/mrzhongzq/kai-commitment-calculator/kaicalc-{api,admin,web}`.
   Deployers should pin the version tag rather than `latest`.
 
 **Running them: `docker/compose.deploy.yaml`.** Same five services, same health checks,

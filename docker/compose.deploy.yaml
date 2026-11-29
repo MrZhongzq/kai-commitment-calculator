@@ -101,7 +101,7 @@ services:
   # Migrate and seed, once, before anything else starts. Runs the admin image.
   # -------------------------------------------------------------------------
   migrate:
-    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project}/kaicalc-admin:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
+    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/mrzhongzq/kai-commitment-calculator}/kaicalc-admin:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
     container_name: kaicalc-migrate
     restart: "no"
     depends_on:
@@ -118,7 +118,7 @@ services:
   # The public JSON API.
   # -------------------------------------------------------------------------
   api:
-    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project}/kaicalc-api:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
+    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/mrzhongzq/kai-commitment-calculator}/kaicalc-api:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
     container_name: kaicalc-api
     restart: unless-stopped
     depends_on:
@@ -143,7 +143,7 @@ services:
   # The staff admin panel.
   # -------------------------------------------------------------------------
   admin:
-    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project}/kaicalc-admin:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
+    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/mrzhongzq/kai-commitment-calculator}/kaicalc-admin:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
     container_name: kaicalc-admin
     restart: unless-stopped
     depends_on:
@@ -170,7 +170,7 @@ services:
   # nginx: the static front end, and the only origin the browser talks to.
   # -------------------------------------------------------------------------
   web:
-    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/uoa-compsci399-s2-2026-anna/team-16-project}/kaicalc-web:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
+    image: ${KAICALC_IMAGE_PREFIX:-ghcr.io/mrzhongzq/kai-commitment-calculator}/kaicalc-web:${KAICALC_IMAGE_TAG:?set KAICALC_IMAGE_TAG to a published tag - a release X.Y.Z, latest, a short commit SHA, or alpha}
     container_name: kaicalc-web
     restart: unless-stopped
     depends_on:
